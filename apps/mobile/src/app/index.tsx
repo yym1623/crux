@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit thisㅇㅇㄴㄴㄴddㄴ screen.</Text>
+      <Text>welcome to the crux.</Text>
     </View>
   );
 }

@@ -2,7 +2,7 @@
   "name": "crux-app",
   "private": true,
   "scripts": {
-    "dev:mobile": "pnpm --filter mobile ios",
+    "dev:mobile": "pnpm --filter mobile android",
     "dev:server": "pnpm --filter server dev",
     "build:mobile": "pnpm --filter mobile build",
     "build:server": "pnpm --filter server build"
