@@ -4,11 +4,12 @@
     "slug": "crux",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "",
+    "icon": "./assets/icons/app-icon.png",
     "scheme": "crux",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": ""
+      "icon": "",
+      "supportsTablet": false
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +18,8 @@
         "backgroundImage": "",
         "monochromeImage": ""
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.yyms.crux"
     },
     "web": {
       "output": "server",
@@ -28,11 +30,18 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "",
-          "imageWidth": 76
+          "backgroundColor": "#FFFFFF",
+          "imageWidth": 400,
+          "image": "./assets/images/splash-light.png",
+          "dark": {
+            "backgroundColor": "#121212",
+            "imageWidth": 400,
+            "image": "./assets/images/splash-dark.png"
+          }
         }
-      ]
+      ],
+      "expo-image",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
