@@ -3,16 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": [
-        "./src/*",
-        "./*"
-      ],
-      "@/ui/*": [
-        "./components/ui/*"
-      ],
-      "@/assets/*": [
-        "./assets/*"
-      ]
+      "@/*": ["./src/*"],
+      
     }
   },
   "include": [
