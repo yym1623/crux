@@ -30,24 +30,24 @@ export default function OnboardingScreen() {
     <View style={styles.container}>
       {/* 상단 고정 로고 */}
       <View style={styles.header}>
-        {/* <Image
+        <Image
           source={logo}
           style={styles.logo}
           resizeMode="contain"
-        /> */}
+        />
       </View>
 
       {/* 온보딩 슬라이드 */}
       <PagerView style={styles.pager} initialPage={0}>
         {SLIDER.map(({ title, des, img }) => (
           <View key={title} style={styles.page} collapsable={false}>
-            {/* <Image
+            <Image
               source={img}
               style={styles.image}
               resizeMode="contain"
             />
             <Text>{title}</Text>
-            <Text>{des}</Text> */}
+            <Text>{des}</Text>
           </View>
         ))}
       </PagerView>
