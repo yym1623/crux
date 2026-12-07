@@ -12,12 +12,6 @@
       "supportsTablet": false
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "",
-        "backgroundImage": "",
-        "monochromeImage": ""
-      },
       "predictiveBackGestureEnabled": false,
       "package": "com.yyms.crux"
     },
@@ -31,11 +25,11 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#FFFFFF",
-          "imageWidth": 400,
+          "imageWidth": 210,
           "image": "./assets/images/splash-light.png",
           "dark": {
             "backgroundColor": "#121212",
-            "imageWidth": 400,
+            "imageWidth": 210,
             "image": "./assets/images/splash-dark.png"
           }
         }
