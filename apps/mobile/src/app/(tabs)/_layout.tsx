@@ -3,7 +3,7 @@ import { Image } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 // images
-import cruxHeaderLogo from '#/assets/images/crux-header-logo-light.png'
+import cruxHeaderLogo from '@/assets/images/crux-header-logo-light.png'
 import { House, MapPin, UserGroup, MessageCircle, User, Bell, Settings } from 'lucide-react-native';
 
 
