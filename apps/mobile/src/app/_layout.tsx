@@ -1,27 +1,25 @@
-import { useEffect } from 'react'
 import { Stack } from 'expo-router'
 
 import { AppProviders } from '@/shared/providers/AppProviders'
+import { useAppInitialize } from '@/shared/hooks/useAppInitialize'
 
-// features
-// import { useAuth } from '@/features/auth/hooks/useAuth'
-// import { useOnboarding } from '@/features/onboarding/hooks/useOnboarding'
+import { useOnboardingStore } from '@/shared/stores/useOnboardingStore'
+import { useAuthStore } from '@/shared/stores/useAuthStore'
 
 export default function RootLayout() {
+  const { isLoading } = useAppInitialize()
 
-  // const { isAuthenticated, isLoading: isAuthLoading } = useAuth()
-  // const { isCompleted, isdLooading: isOOnboaradingLoading } = useOnboarding()
-
-  // const isReady = !isAuthLoading && !isOOnboaradingLoading
-
-
-  // useEffect(() => {
-  //   if(isReady) {
-
-  //   }
-
-  // }, [isReady])
-
+  const isOnboardingCompleted = useOnboardingStore((state) => state.isCompleted)
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+  
+  // 접근 제한 시 이동할 대체 경로
+  const redirectTo = !isOnboardingCompleted
+  ? '/onboarding'
+  : !isAuthenticated
+    ? '/(auth)/sign-in'
+    : '/(tabs)'
+  
+  if (isLoading) return null
   
   return (
     <AppProviders>
@@ -29,19 +27,19 @@ export default function RootLayout() {
         {/* Stack.Protected(v3추가) - guard 조건이 true일때만 해당 라우트에 접근 */}
 
         {/* 온보딩 미완료 */}
-        {/* <Stack.Protected guard={!isCompleted}>
+        <Stack.Protected guard={!isOnboardingCompleted} redirectTo={redirectTo}>
           <Stack.Screen name="onboarding" />
-        </Stack.Protected> */}
+        </Stack.Protected>
 
-        {/* 온보딩 완료 + 미로그인 */}
-        {/* <Stack.Protected guard={isCompleted && !isAuthenticated}>
+        {/* 온보딩 완료 + 로그인 미완료 */}
+        <Stack.Protected guard={isOnboardingCompleted && !isAuthenticated} redirectTo={redirectTo}>
           <Stack.Screen name="(auth)" />
-        </Stack.Protected> */}
+        </Stack.Protected>
 
-        {/* 온보딩 완료 + 로그인 */}
-        {/* <Stack.Protected guard={isCompleted && isAuthenticated}>
+        {/* 온보딩 완료 + 로그인 완료 */}
+        <Stack.Protected guard={isOnboardingCompleted && isAuthenticated} redirectTo={redirectTo}>
           <Stack.Screen name="(tabs)" />
-        </Stack.Protected> */}
+        </Stack.Protected>
 
       </Stack>
     </AppProviders>

@@ -11,7 +11,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   
   return (
     <QueryClientProvider client={queryClient}>
-      <GluestackUIProvider mode={colorScheme!}>
+      <GluestackUIProvider mode={colorScheme ?? 'light'}>
         {children}
       </GluestackUIProvider>
     </QueryClientProvider>
