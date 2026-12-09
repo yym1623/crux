@@ -10,6 +10,8 @@ import { loginSchema, type LoginFormValues } from '@/features/auth/schemas/login
 // hooks
 import { useLogin } from '@/features/auth/hooks/use-login'
 
+// stroes
+import { useAuthStore } from '@/shared/stores/useAuthStore'
 
 type Props = {
   onSuccess: () => void
@@ -18,12 +20,15 @@ type Props = {
 
 export function LoginForm({ onSuccess }: Props) {
   const { mutateAsync, isPending } = useLogin()
+  
+  const signIn = useAuthStore((state) => state.signIn)
 
 
   async function handleLogin(values: LoginFormValues) {
     try {
       const data = await mutateAsync(values)
 
+      signIn('1223')
       onSuccess()
     } catch (error) {
       console.error('로그인 실패', error)

@@ -4,14 +4,14 @@ import { useRouter } from 'expo-router'
 import { View } from 'react-native'
 import { LoginForm } from '@/features/auth/components/login-form'
 
-export default function LoginScreen() {
 
+export default function LoginScreen() {
   const router = useRouter()
 
   return (
     <View className="flex-1 items-center justify-center px-6">
       <LoginForm
-        onSuccess={() => {
+        onSuccess={async () => {
           router.replace('/(tabs)')
         }}
       />
