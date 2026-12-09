@@ -48,7 +48,7 @@ export default function OnboardingScreen() {
   async function handleGoToLogin() {
     await completeOnboarding()
 
-    router.replace('/sign-in')
+    router.replace('/login')
   }
   
   

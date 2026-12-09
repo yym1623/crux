@@ -16,7 +16,6 @@ type Props = {
 
 
 export function RegisterForm({ onSuccess }: Props) {
-
   const { mutateAsync, isPending } = useRegister()
 
   
