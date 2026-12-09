@@ -1,8 +1,11 @@
 import { Stack } from 'expo-router'
 
 import { AppProviders } from '@/shared/providers/AppProviders'
+
+// hooks
 import { useAppInitialize } from '@/shared/hooks/useAppInitialize'
 
+// stroes
 import { useOnboardingStore } from '@/shared/stores/useOnboardingStore'
 import { useAuthStore } from '@/shared/stores/useAuthStore'
 
