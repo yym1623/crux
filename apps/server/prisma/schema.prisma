@@ -1,0 +1,20 @@
+// Prisma Client 생성 설정
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 테스트용 회원 테이블
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  nickname  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}

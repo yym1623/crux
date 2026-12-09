@@ -2,6 +2,11 @@ packages:
   - apps/*
   - packages/*
 
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': set this to true or false
+  esbuild: true
+  prisma: true
 minimumReleaseAgeExclude:
   - "@expo/cli@58.1.23"
   - "@expo/metro-config@58.0.25"

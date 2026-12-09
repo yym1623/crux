@@ -1,10 +1,15 @@
 import { Stack } from 'expo-router'
 
 import { AppProviders } from '@/shared/providers/AppProviders'
+
+// hooks
 import { useAppInitialize } from '@/shared/hooks/useAppInitialize'
 
+// stroes
 import { useOnboardingStore } from '@/shared/stores/useOnboardingStore'
 import { useAuthStore } from '@/shared/stores/useAuthStore'
+
+import '@/shared/css/global.css'
 
 export default function RootLayout() {
   const { isLoading } = useAppInitialize()
@@ -24,8 +29,6 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <Stack screenOptions={{ headerShown: false }}>
-        {/* Stack.Protected(v3추가) - guard 조건이 true일때만 해당 라우트에 접근 */}
-
         {/* 온보딩 미완료 */}
         <Stack.Protected guard={!isOnboardingCompleted} redirectTo={redirectTo}>
           <Stack.Screen name="onboarding" />
@@ -40,7 +43,6 @@ export default function RootLayout() {
         <Stack.Protected guard={isOnboardingCompleted && isAuthenticated} redirectTo={redirectTo}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
-
       </Stack>
     </AppProviders>
   )
