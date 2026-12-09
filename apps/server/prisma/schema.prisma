@@ -4,7 +4,6 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
-// 사용할 데이터베이스 종류
 datasource db {
   provider = "postgresql"
 }
