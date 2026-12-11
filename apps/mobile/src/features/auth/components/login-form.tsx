@@ -1,3 +1,4 @@
+import axios from 'axios'
 
 // components
 import { Button, ButtonText } from '@/shared/components/ui/button'
@@ -21,17 +22,17 @@ type Props = {
 export function LoginForm({ onSuccess }: Props) {
   const { mutateAsync, isPending } = useLogin()
   
-  const signIn = useAuthStore((state) => state.signIn)
+  // const signIn = useAuthStore((state) => state.signIn)
 
 
   async function handleLogin(values: LoginFormValues) {
     try {
-      const data = await mutateAsync(values)
-
-      signIn('1223')
+      await mutateAsync(values)
       onSuccess()
     } catch (error) {
-      console.error('로그인 실패', error)
+      if (axios.isAxiosError(error)) {
+        console.log(error.response?.data?.message)
+      }
     }
   }
 
@@ -42,7 +43,7 @@ export function LoginForm({ onSuccess }: Props) {
       options={{
         defaultValues: {
           email: '',
-          password: '',
+          password: ''
         },
       }}
       onSubmit={handleLogin}

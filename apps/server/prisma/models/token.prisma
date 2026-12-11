@@ -1,0 +1,19 @@
+enum Device {
+  ios
+  android
+}
+
+model Token {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  refresh_token String   @unique @db.VarChar(255)
+  device        Device
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("tokens")
+}
