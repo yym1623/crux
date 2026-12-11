@@ -21,8 +21,7 @@ export function RegisterForm({ onSuccess }: Props) {
   
   async function handleRegister(values: RegisterFormValues) {
     try {
-      const data = await mutateAsync(values)
-
+      await mutateAsync(values)
       onSuccess()
     } catch (error) {
       console.error('로그인 실패', error)

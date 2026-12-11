@@ -21,7 +21,7 @@ export default function RootLayout() {
   const redirectTo = !isOnboardingCompleted
   ? '/onboarding'
   : !isAuthenticated
-    ? '/(auth)/sign-in'
+    ? '/(auth)/register'
     : '/(tabs)'
   
   if (isLoading) return null
