@@ -9,7 +9,17 @@
 * 🟢 You can import this file directly.
 */
 
+export const Device = {
+  ios: 'ios',
+  android: 'android'
+} as const
+
+export type Device = (typeof Device)[keyof typeof Device]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const Role = {
+  user: 'user',
+  admin: 'admin'
+} as const
+
+export type Role = (typeof Role)[keyof typeof Role]

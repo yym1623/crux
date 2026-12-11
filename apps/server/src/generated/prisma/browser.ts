@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
+ * Model Token
+ * 
+ */
+export type Token = Prisma.TokenModel
+/**
  * Model User
  * 
  */

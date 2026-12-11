@@ -14,10 +14,9 @@ async function bootstrap() {
 
   // Swagger docs settings
   const config = new DocumentBuilder()
-    .setTitle('crux api')
+    .setTitle('crux')
     .setDescription('crux docs')
     .setVersion('1.0')
-    .addTag('user')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -26,8 +25,14 @@ async function bootstrap() {
   SwaggerModule.setup('api-docs', app, document);
   
   // validation
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,              // DTO에 없는 필드는 자동 제거
+      forbidNonWhitelisted: true,   // DTO에 없는 필드가 오면 400 에러
+      transform: true,              // 요청 데이터를 DTO 클래스 인스턴스로 변환 + 타입 변환
+    }),
+  )
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
 }
 await bootstrap();
