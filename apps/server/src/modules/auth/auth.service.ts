@@ -11,6 +11,11 @@ import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from './dto/login.dto.js'
 import { RegisterDto } from './dto/register.dto.js'
 
+// types
+import type { RefreshUser } from './types/auth.ts';
+import type { Device } from '../../generated/prisma/enums.js';
+
+
 
 @Injectable()
 export class AuthService {
@@ -94,16 +99,18 @@ export class AuthService {
       refreshToken
     }
   }
-
-
-
-
-
-
   
   register(dto: RegisterDto) {
     const { email, password } = dto;
     
+    return {}
+  }
+
+  async refresh(user: RefreshUser) {
+    return {}
+  }
+
+  async logout(userId: string, device: Device) {
     return {}
   }
 }
