@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
+ * Model emailVerification
+ * 
+ */
+export type emailVerification = Prisma.emailVerificationModel
+/**
  * Model Token
  * 
  */

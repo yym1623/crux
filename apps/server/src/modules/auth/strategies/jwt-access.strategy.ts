@@ -13,8 +13,8 @@ export class JwtAccessStrategy extends PassportStrategy(Strategy, 'jwt-access') 
     });
   }
 
-  validate(payload: { sub: string; role: string; type: string }) {
-    if (payload.type !== 'access') throw new UnauthorizedException();
+  validate(payload: { sub: number; role: string; type: string }) {
+    if (payload.type !== 'access') throw new UnauthorizedException(); // 401
     return { sub: payload.sub, role: payload.role };
   }
 }

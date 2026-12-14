@@ -1,0 +1,9 @@
+model emailVerification {
+  id         Int       @id @default(autoincrement())
+  email      String    @unique        // 이메일당 1행, 재발송하면 덮어씀
+  code       String
+  expiresAt  DateTime
+  attempts   Int       @default(0)    // 틀린 횟수
+  verifiedAt DateTime?                // 인증 성공 시각 (null이면 미인증)
+  updatedAt  DateTime  @updatedAt     // 재발송 쿨다운 판단용
+}

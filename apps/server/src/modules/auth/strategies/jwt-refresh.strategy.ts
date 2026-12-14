@@ -14,7 +14,7 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh'
     });
   }
 
-  validate(req: Request, payload: { sub: string; type: string; jti: string }) {
+  validate(req: Request, payload: { sub: number; type: string; jti: string }) {
     if (payload.type !== 'refresh') throw new UnauthorizedException();
     return { sub: payload.sub, jti: payload.jti, refreshToken: req.body.refreshToken };
   }
