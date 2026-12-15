@@ -23,7 +23,10 @@ export class MailService {
 
   async sendMail(to: string, subject: string, html: string) {
     return await this.transporter.sendMail({
-      from: this.configService.getOrThrow<string>('MAIL_USER'),
+      from: {
+        name: this.configService.getOrThrow<string>('MAIL_FROM_NAME'),
+        address: this.configService.getOrThrow<string>('MAIL_USER'),
+      },
       to,
       subject,
       html,

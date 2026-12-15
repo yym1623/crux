@@ -1,0 +1,21 @@
+enum TermsType {
+  TERMS      // 서비스 이용약관
+  PRIVACY    // 개인정보 수집 및 이용
+  MARKETING  // 마케팅 수신
+}
+
+model Term {
+  id       Int       @id  @default(autoincrement())
+  userId   Int       @map("user_id")
+  type     TermsType
+  version  String
+  agreed   Boolean
+  agreedAt DateTime  @default(now()) @map("agreed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("terms")
+}
+
+

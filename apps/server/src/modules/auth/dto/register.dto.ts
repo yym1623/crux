@@ -1,4 +1,4 @@
-import { IsEmail, IsString, MinLength, MaxLength } from 'class-validator';
+import { IsEmail, IsString, MinLength, MaxLength, IsBoolean } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class RegisterDto {
@@ -12,4 +12,8 @@ export class RegisterDto {
   @MinLength(8)
   @MaxLength(72)
   password: string;
+
+
+  @IsBoolean()
+  marketingAgreed: boolean
 }

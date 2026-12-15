@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   emailVerification: 'emailVerification',
+  Term: 'Term',
   Token: 'Token',
   User: 'User'
 } as const
@@ -83,6 +84,18 @@ export const EmailVerificationScalarFieldEnum = {
 } as const
 
 export type EmailVerificationScalarFieldEnum = (typeof EmailVerificationScalarFieldEnum)[keyof typeof EmailVerificationScalarFieldEnum]
+
+
+export const TermScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  version: 'version',
+  agreed: 'agreed',
+  agreedAt: 'agreedAt'
+} as const
+
+export type TermScalarFieldEnum = (typeof TermScalarFieldEnum)[keyof typeof TermScalarFieldEnum]
 
 
 export const TokenScalarFieldEnum = {

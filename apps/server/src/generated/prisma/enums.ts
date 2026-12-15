@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const TermsType = {
+  TERMS: 'TERMS',
+  PRIVACY: 'PRIVACY',
+  MARKETING: 'MARKETING'
+} as const
+
+export type TermsType = (typeof TermsType)[keyof typeof TermsType]
+
+
 export const Device = {
   ios: 'ios',
   android: 'android'

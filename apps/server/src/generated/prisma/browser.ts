@@ -23,6 +23,11 @@ export * from './enums.js';
  */
 export type emailVerification = Prisma.emailVerificationModel
 /**
+ * Model Term
+ * 
+ */
+export type Term = Prisma.TermModel
+/**
  * Model Token
  * 
  */

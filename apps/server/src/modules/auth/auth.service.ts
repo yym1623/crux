@@ -77,7 +77,7 @@ export class AuthService {
 
   // 회원가입
   async register(dto: RegisterDto) {
-    const { email, password } = dto;
+    const { email, password, marketingAgreed  } = dto;
 
     const record = await this.prisma.emailVerification.findUnique({ where: { email }})
 
@@ -93,8 +93,25 @@ export class AuthService {
     const hashed = await bcrypt.hash(password, 10)
     
     // 디비 신규 추가
-    await this.prisma.user.create({ data: { email, password: hashed }})
+    await this.prisma.user.create({ 
+      data: { 
+        email, 
+        password: hashed,
+        terms: {
+          create: [
+            { type: 'TERMS', version: 'v1', agreed: true },
+            { type: 'PRIVACY', version: 'v1', agreed: true },
+            { type: 'MARKETING', version: 'v1', agreed: marketingAgreed },
+          ]
+        } 
+      }
+    })
+
+    // + 약관 동의 추가
+
     
+    
+
     // 일회성 인증 메일 삭제
     await this.prisma.emailVerification.delete({ where: { email }})
 
