@@ -1,66 +1,53 @@
 import { create } from 'zustand'
 import * as SecureStore from 'expo-secure-store'
 
-// type
+const ACCESS = 'accessToken'
+const REFRESH = 'refreshToken'
+
 type AuthState = {
-  token: string | null
+  accessToken: string | null
+  refreshToken: string | null
   isAuthenticated: boolean
   isLoading: boolean
 
   initialize: () => Promise<void>
-  signIn: (token: string) => Promise<void>
+  signIn: (accessToken: string, refreshToken: string) => Promise<void>
   signOut: () => Promise<void>
 }
 
-
-
 export const useAuthStore = create<AuthState>((set) => ({
-  token: null,
+  accessToken: null,
+  refreshToken: null,
   isAuthenticated: false,
   isLoading: true,
-  
-  // 초기화
+
+  // 초기화: 저장된 토큰 복원
   initialize: async () => {
     try {
-      const token = await SecureStore.getItemAsync('access_token')
-      
-      set({
-        token,
-        isAuthenticated: !!token,
-      })
+      const accessToken = await SecureStore.getItemAsync(ACCESS)
+      const refreshToken = await SecureStore.getItemAsync(REFRESH)
+
+      set({ accessToken, refreshToken, isAuthenticated: !!accessToken })
     } catch (error) {
       console.error(error)
     } finally {
       set({ isLoading: false })
     }
   },
-  
+
   // 로그인
-  signIn: async (token) => {
-    await SecureStore.setItemAsync('access_token', token)
-    
-    set({
-      token,
-      isAuthenticated: true,
-    })
+  signIn: async (accessToken, refreshToken) => {
+    await SecureStore.setItemAsync(ACCESS, accessToken)
+    await SecureStore.setItemAsync(REFRESH, refreshToken)
+
+    set({ accessToken, refreshToken, isAuthenticated: true })
   },
-  
+
   // 로그아웃
   signOut: async () => {
-    await SecureStore.deleteItemAsync('access_token')
-    
-    set({
-      token: null,
-      isAuthenticated: false,
-    })
+    await SecureStore.deleteItemAsync(ACCESS)
+    await SecureStore.deleteItemAsync(REFRESH)
+
+    set({ accessToken: null, refreshToken: null, isAuthenticated: false })
   },
 }))
-
-
-
-/**
- * @description 인증 전역 상태 관리
- * - SecureStore: 인증 토큰 영구 및 보안 저장
- * - Zustand: 실시간 인증 상태 관리
- * - 앱 실행 시 저장된 인증 정보 복원
- */

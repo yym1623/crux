@@ -35,7 +35,13 @@
         }
       ],
       "expo-image",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "@react-native-seoul/naver-login",
+        {
+          "urlScheme": "com.yyms.crux"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

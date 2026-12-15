@@ -14,6 +14,7 @@ export default function RegisterScreen() {
         onSuccess={() => {
           router.replace('/login')
         }}
+        onExit={() => router.back()}
       />
     </View>
   )  

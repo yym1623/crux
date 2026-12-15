@@ -16,15 +16,16 @@ export default function RootLayout() {
 
   const isOnboardingCompleted = useOnboardingStore((state) => state.isCompleted)
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
-  
+
   // 접근 제한 시 이동할 대체 경로
   const redirectTo = !isOnboardingCompleted
   ? '/onboarding'
   : !isAuthenticated
-    ? '/(auth)/register'
+    ? '/(auth)/login'
     : '/(tabs)'
-  
+
   if (isLoading) return null
+
   
   return (
     <AppProviders>
