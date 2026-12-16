@@ -29,9 +29,10 @@ instance.interceptors.response.use(
     const original = error.config
 
     // 로그인/가입 요청의 401은 토큰 만료가 아니라 입력 오류라서 제외
-    const isAuthRequest =
-      original.url?.includes('/auth/login') || original.url?.includes('/auth/register')
+    const isAuthRequest = original.url?.includes('/auth/login') || original.url?.includes('/auth/register')
 
+    
+    // 401 -> 토큰 재발행 관련
     if (error.response?.status === 401 && !original._retry && !isAuthRequest) {
       original._retry = true
 
@@ -47,11 +48,22 @@ instance.interceptors.response.use(
 
         return instance(original)
       } catch (e) {
+        if (__DEV__) console.log('[REFRESH FAIL]', e)
+          
         await useAuthStore.getState().signOut()
         router.replace('/login')
 
         return Promise.reject(e)
       }
+    }
+
+    // 공통 에러 관련
+    if (__DEV__ && axios.isAxiosError(error)) {
+      console.log(
+        `[API ERROR] ${error.config?.method?.toUpperCase()} ${error.config?.url}`,
+        error.response?.status,
+        error.response?.data,
+      )
     }
 
     return Promise.reject(error)

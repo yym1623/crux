@@ -4,6 +4,7 @@ import { register } from '@/features/auth/api/register'
 
 export function useRegister() {
   return useMutation({
+    mutationKey: ['register'],
     mutationFn: register,
   })
 }

@@ -71,8 +71,7 @@ export function LoginForm({ onSuccess }: Props) {
           />
 
           <Button
-          isDisabled={isPending || formState.isSubmitting}
-
+            isDisabled={isPending || formState.isSubmitting}
             onPress={() => submit()}
           >
             <ButtonText>로그인</ButtonText>

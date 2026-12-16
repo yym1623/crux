@@ -4,6 +4,7 @@ import { login } from '@/features/auth/api/login'
 
 export function useLogin() {
   return useMutation({
+    mutationKey: ['login'],
     mutationFn: login,
   })
 }
