@@ -1,7 +1,11 @@
 import { Controller, Post, Body, UseGuards } from '@nestjs/common';
 import { AuthService } from '@/modules/auth/auth.service.js'
 
+// dto
 import { LoginDto } from '@/modules/auth/dto/login.dto.js'
+import { SocialLoginDto } from '@/modules/auth/dto/social-login.dto.js'
+
+import { LogoutDto } from '@/modules/auth/dto/logout.dto.js';
 import { RegisterDto } from '@/modules/auth/dto/register.dto.js'
 import { SendVerificationCodeDto } from '@/modules/auth/dto/send-verification-code.dto.js'
 import { VerifyEmailDto } from '@/modules/auth/dto/verify-email.dto.js'
@@ -15,7 +19,7 @@ import { CurrentUser } from '@/decorators/current-user.decorator.js';
 
 // types
 import type { RefreshUser } from '@/modules/auth/types/auth.ts';
-import type { Device } from '@/generated/prisma/enums.js';
+
 
 @Controller('auth')
 export class AuthController {
@@ -28,6 +32,13 @@ export class AuthController {
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto)
   }
+
+  // 소셜 로그인
+  @Post('social-login')
+  socialLogin(@Body() dto: SocialLoginDto) {
+    return this.authService.socialLogin(dto)
+  }
+
   
   // 회원가입
   @Post('register')
@@ -57,7 +68,7 @@ export class AuthController {
   // 로그아웃
   @UseGuards(JwtAccessGuard)
   @Post('logout')
-  logout(@CurrentUser('sub') userId: number, @Body('device') device: Device) {
-    return this.authService.logout(userId, device);
+  logout(@CurrentUser('sub') userId: number, @Body() dto: LogoutDto) {
+    return this.authService.logout(userId, dto);
   }  
 }

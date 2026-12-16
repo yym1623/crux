@@ -8,3 +8,11 @@ export type RefreshUser = {
   jti: string;           // 토큰 고유 id
   refreshToken: string;  // 원본 refresh 토큰 (DB 해시 대조용)
 };
+
+
+export type SocialProfile = { providerId: string; email?: string; nickname?: string }
+export interface SocialProvider {
+  verify(token: string): Promise<SocialProfile>
+}
+
+

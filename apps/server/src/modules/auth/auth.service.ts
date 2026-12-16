@@ -8,15 +8,23 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { MailService } from '@/mail/mail.service.js'
 
+// social
+import { KakaoProvider } from '@/modules/auth/providers/kakao.provider.js'
+import { NaverProvider } from '@/modules/auth/providers/naver.provider.js'
+import { GoogleProvider } from '@/modules/auth/providers/google.provider.js'
+
 // dto
 import { LoginDto } from '@/modules/auth/dto/login.dto.js'
+import { SocialLoginDto } from '@/modules/auth/dto/social-login.dto.js'
+import { LogoutDto } from '@/modules/auth/dto/logout.dto.js';
 import { RegisterDto } from '@/modules/auth/dto/register.dto.js'
 import { SendVerificationCodeDto } from '@/modules/auth/dto/send-verification-code.dto.js'
 import { VerifyEmailDto } from '@/modules/auth/dto/verify-email.dto.js'
 
 // types
+import type { SocialProfile, SocialProvider } from '@/modules/auth/types/auth.js'
 import type { RefreshUser } from '@/modules/auth/types/auth.ts';
-import type { Device, Role } from '@/generated/prisma/enums.js';
+import type { Role, Provider } from '@/generated/prisma/enums.js';
 
 
 @Injectable()
@@ -25,7 +33,11 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-    private readonly mailService: MailService
+    private readonly mailService: MailService,
+    
+    private readonly kakao: KakaoProvider,
+    private readonly naver: NaverProvider,
+    private readonly google: GoogleProvider,
   ){}
   
   // 로그인
@@ -75,6 +87,64 @@ export class AuthService {
   }
 
 
+  async socialLogin(dto: SocialLoginDto) {
+    const { provider, token, device } = dto;
+
+    // 토큰 검증
+    const profile = await this.socialProviders[provider].verify(token)
+
+    // 유저 조회
+    let social = await this.prisma.social.findUnique({
+      where: { provider_providerId: { provider: dto.provider, providerId: profile.providerId } },
+      include: { user: true },
+    })
+
+
+    // 유저 x -> 회원가입
+    if(!social) {
+      if(profile.email) {
+        const exists = await this.prisma.user.findUnique({ where: { email: profile.email }})  
+        if(exists) throw new ConflictException('이미 해당 이메일로 가입된 계정이 있어요.')
+        }
+      
+      social = await this.prisma.social.create({
+        data: {
+          provider,
+          providerId: profile.providerId,
+          user: {
+            create: {
+              email: profile.email
+            }
+          }
+        },
+        include: { 
+          user: true
+        }
+      })
+    }
+    
+    // 토큰 생성 및 DB 저장
+    const { accessToken, refreshToken } = await this.issueTokens({ id: social.userId, role: social.user.role })
+
+    await this.prisma.token.create({
+      data: {
+        userId: social.userId,
+        refresh_token: this.hash(refreshToken),
+        device,
+        expiresAt: new Date(
+          Date.now() +
+          Number(this.configService.getOrThrow('JWT_REFRESH_EXPIRES_IN')) * 1000
+        )
+      }
+    })
+      
+    return {
+      accessToken,
+      refreshToken
+    }
+  }
+
+
   // 회원가입
   async register(dto: RegisterDto) {
     const { email, password, marketingAgreed  } = dto;
@@ -93,7 +163,7 @@ export class AuthService {
     const hashed = await bcrypt.hash(password, 10)
     
     // 디비 신규 추가
-    await this.prisma.user.create({ 
+    await this.prisma.user.create({
       data: { 
         email, 
         password: hashed,
@@ -106,11 +176,6 @@ export class AuthService {
         } 
       }
     })
-
-    // + 약관 동의 추가
-
-    
-    
 
     // 일회성 인증 메일 삭제
     await this.prisma.emailVerification.delete({ where: { email }})
@@ -223,8 +288,8 @@ export class AuthService {
   
   
   // 로그아웃
-  async logout(userId: number, device: Device) {
-    await this.prisma.token.deleteMany({ where: { userId }})
+  async logout(userId: number, dto: LogoutDto) {
+    await this.prisma.token.deleteMany({ where: { userId, device: dto.device }})
     return { message: '로그아웃 되었습니다.' }
   }
 
@@ -265,9 +330,13 @@ export class AuthService {
     return { accessToken, refreshToken };
   }
 
-  
   // 암호화 
   private hash(token: string) {
     return createHash('sha256').update(token).digest('hex');
+  }
+
+  // 소셜 검증
+  private get socialProviders(): Record<Provider, SocialProvider> {
+    return { kakao: this.kakao, naver: this.naver, google: this.google }
   }
 }

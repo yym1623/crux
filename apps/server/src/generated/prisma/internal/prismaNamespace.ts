@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   emailVerification: 'emailVerification',
+  Social: 'Social',
   Term: 'Term',
   Token: 'Token',
   User: 'User'
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "emailVerification" | "term" | "token" | "user"
+    modelProps: "emailVerification" | "social" | "term" | "token" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -491,6 +492,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.emailVerificationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.EmailVerificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    Social: {
+      payload: Prisma.$SocialPayload<ExtArgs>
+      fields: Prisma.SocialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SocialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SocialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        findFirst: {
+          args: Prisma.SocialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SocialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        findMany: {
+          args: Prisma.SocialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>[]
+        }
+        create: {
+          args: Prisma.SocialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        createMany: {
+          args: Prisma.SocialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SocialCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>[]
+        }
+        delete: {
+          args: Prisma.SocialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        update: {
+          args: Prisma.SocialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        deleteMany: {
+          args: Prisma.SocialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SocialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SocialUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>[]
+        }
+        upsert: {
+          args: Prisma.SocialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPayload>
+        }
+        aggregate: {
+          args: Prisma.SocialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSocial>
+        }
+        groupBy: {
+          args: Prisma.SocialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SocialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialCountAggregateOutputType> | number
         }
       }
     }
@@ -768,6 +843,17 @@ export const EmailVerificationScalarFieldEnum = {
 export type EmailVerificationScalarFieldEnum = (typeof EmailVerificationScalarFieldEnum)[keyof typeof EmailVerificationScalarFieldEnum]
 
 
+export const SocialScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerId: 'providerId',
+  createdAt: 'createdAt'
+} as const
+
+export type SocialScalarFieldEnum = (typeof SocialScalarFieldEnum)[keyof typeof SocialScalarFieldEnum]
+
+
 export const TermScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -876,6 +962,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Provider'
+ */
+export type EnumProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Provider'>
+    
+
+
+/**
+ * Reference to a field of type 'Provider[]'
+ */
+export type ListEnumProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Provider[]'>
     
 
 
@@ -1093,6 +1193,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   emailVerification?: Prisma.emailVerificationOmit
+  social?: Prisma.SocialOmit
   term?: Prisma.TermOmit
   token?: Prisma.TokenOmit
   user?: Prisma.UserOmit

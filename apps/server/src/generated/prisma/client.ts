@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type emailVerification = Prisma.emailVerificationModel
 /**
+ * Model Social
+ * 
+ */
+export type Social = Prisma.SocialModel
+/**
  * Model Term
  * 
  */
