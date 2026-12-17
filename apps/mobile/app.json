@@ -35,7 +35,28 @@
         }
       ],
       "expo-image",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "@react-native-seoul/naver-login",
+        { "urlScheme": "com.yyms.crux" }
+      ],
+      [
+        "@react-native-seoul/kakao-login",
+        { "kakaoAppKey": "7c34ac5e851c64e09369316e122c6ae1" }
+      ],
+      [
+        "@react-native-google-signin/google-signin"
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraMavenRepos": [
+              "https://devrepo.kakao.com/nexus/content/groups/public/"
+            ]
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

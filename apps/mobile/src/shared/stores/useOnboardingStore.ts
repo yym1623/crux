@@ -1,7 +1,6 @@
 import { create } from 'zustand'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-// type
 type OnboardingState = {
   isCompleted: boolean
   isLoading: boolean
@@ -11,11 +10,9 @@ type OnboardingState = {
   resetOnboarding: () => Promise<void>
 }
 
-
 export const useOnboardingStore = create<OnboardingState>((set) => ({
   isCompleted: false,
   isLoading: true,
-
   
   // 초기화
   initialize: async () => {
@@ -30,7 +27,6 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
     }
   },
 
-  
   // 저장
   completeOnboarding: async () => {
     await AsyncStorage.setItem('onboarding', 'true')
@@ -45,13 +41,3 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
     set({ isCompleted: false })
   },
 }))
-
-
-
-
-
-/**
- * @description 온보딩 전역 상태 관리
- * - AsyncStorage -  온보딩 완료 여부 영구 저장 (처음 앱 실행시 조건값으로 사용)
- * - Zustand - 실시간 상태 관리 (스토리지값에 대해 동적 상태조건으로 사용)
- */

@@ -22,12 +22,14 @@ type Props = {
 export function LoginForm({ onSuccess }: Props) {
   const { mutateAsync, isPending } = useLogin()
   
-  // const signIn = useAuthStore((state) => state.signIn)
+  const signIn = useAuthStore((state) => state.signIn)
 
-
+  // 로그인
   async function handleLogin(values: LoginFormValues) {
     try {
-      await mutateAsync(values)
+      const data = await mutateAsync(values)
+      await signIn(data.accessToken, data.refreshToken)
+      
       onSuccess()
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -69,7 +71,7 @@ export function LoginForm({ onSuccess }: Props) {
           />
 
           <Button
-            // disabled={login.isPending || formState.isSubmitting}
+            isDisabled={isPending || formState.isSubmitting}
             onPress={() => submit()}
           >
             <ButtonText>로그인</ButtonText>

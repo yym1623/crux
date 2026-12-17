@@ -1,0 +1,19 @@
+enum Provider {
+  kakao
+  naver
+  google
+}
+
+model Social {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  provider   Provider
+  providerId String   @map("provider_id")   // 소셜이 준 고유 id (구글은 sub)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerId])   // 같은 소셜 계정 중복 가입 방지
+  @@index([userId])
+  @@map("social_accounts")
+}

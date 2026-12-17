@@ -1,7 +1,7 @@
 import { IsEmail, IsString, IsNotEmpty, IsEnum } from 'class-validator'
 import { ApiProperty } from '@nestjs/swagger';
 
-import { Device } from '../../../generated/prisma/enums.js';
+import { Device } from '@/generated/prisma/enums.js';
 
 export class LoginDto {
   @ApiProperty({ example: 'test@example.com', description: '이메일', enum: Device })

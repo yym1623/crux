@@ -8,6 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/emailVerification.js'
+export type * from './models/Social.js'
+export type * from './models/Term.js'
 export type * from './models/Token.js'
 export type * from './models/User.js'
 export type * from './commonInputTypes.js'

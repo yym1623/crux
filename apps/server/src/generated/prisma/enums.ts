@@ -9,6 +9,24 @@
 * 🟢 You can import this file directly.
 */
 
+export const Provider = {
+  kakao: 'kakao',
+  naver: 'naver',
+  google: 'google'
+} as const
+
+export type Provider = (typeof Provider)[keyof typeof Provider]
+
+
+export const TermsType = {
+  TERMS: 'TERMS',
+  PRIVACY: 'PRIVACY',
+  MARKETING: 'MARKETING'
+} as const
+
+export type TermsType = (typeof TermsType)[keyof typeof TermsType]
+
+
 export const Device = {
   ios: 'ios',
   android: 'android'
