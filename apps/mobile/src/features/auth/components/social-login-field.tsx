@@ -37,6 +37,7 @@ export function SocialLoginField() {
   async function handleSocialLoginAction(e: SocialButton) {
     let token: string | null = null
     
+    
     switch(e.provider) {
       case 'kakao':
         const { accessToken } = await login()
@@ -53,6 +54,7 @@ export function SocialLoginField() {
       case 'google':
         await GoogleSignin.hasPlayServices()
         const response = await GoogleSignin.signIn()
+
         
         if (isSuccessResponse(response)) {
           const { idToken } = await GoogleSignin.getTokens()
@@ -67,6 +69,7 @@ export function SocialLoginField() {
     
     
     const data = await mutateAsync({ provider: e.provider, token, device: Platform.OS as 'ios' | 'android'  })
+    
     await signIn(data.accessToken, data.refreshToken)
     router.replace('/(tabs)')
     
