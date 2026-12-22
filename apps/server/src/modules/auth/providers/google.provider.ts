@@ -21,7 +21,8 @@ export class GoogleProvider implements SocialProvider {
         providerId: payload.sub, // 구글 계정 고유 id
         email: payload.email,
       }
-    } catch {
+    } catch (err) {
+      console.error('[GOOGLE VERIFY FAIL]', err)
       throw new UnauthorizedException('구글 인증에 실패했어요.')
     }
   }

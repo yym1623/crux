@@ -86,7 +86,7 @@ export class AuthService {
     }
   }
 
-
+  // 소셜 로그인
   async socialLogin(dto: SocialLoginDto) {
     const { provider, token, device } = dto;
 
