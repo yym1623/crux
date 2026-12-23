@@ -29,7 +29,7 @@ instance.interceptors.response.use(
     const original = error.config
 
     // 로그인/가입 요청의 401은 토큰 만료가 아니라 입력 오류라서 제외
-    const isAuthRequest = original.url?.includes('/auth/login') || original.url?.includes('/auth/register')
+    const isAuthRequest = original.url?.includes('/auth/login') || original.url?.includes('/auth/register') || original.url?.includes('/auth/social-login')
 
     
     // 401 -> 토큰 재발행 관련

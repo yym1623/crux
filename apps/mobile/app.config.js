@@ -1,4 +1,4 @@
-{
+export default {
   "expo": {
     "name": "crux",
     "slug": "crux",
@@ -42,20 +42,25 @@
       ],
       [
         "@react-native-seoul/kakao-login",
-        { "kakaoAppKey": "7c34ac5e851c64e09369316e122c6ae1" }
+        { "kakaoAppKey": process.env.KAKAO_API_KEY }
       ],
-      [
-        "@react-native-google-signin/google-signin"
-      ],
+      [ "@react-native-google-signin/google-signin" ],
       [
         "expo-build-properties",
         {
           "android": {
             "extraMavenRepos": [
-              "https://devrepo.kakao.com/nexus/content/groups/public/"
+              "https://devrepo.kakao.com/nexus/content/groups/public/",
+              "https://repository.map.naver.com/archive/maven"
             ]
           }
         }
+      ],
+      "expo-secure-store",
+      "expo-status-bar",
+      [
+        "@mj-studio/react-native-naver-map",
+        { "client_id": process.env.NAVER_MAP_CLIENT_ID }
       ]
     ],
     "experiments": {
